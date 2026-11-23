@@ -39,11 +39,12 @@ const RESEARCH_TOPIC_FILES = [
 /** Root authoring documents reviewed by the Documentation Drift Review rule. */
 const DRIFT_DOCS = ["README.md", "SECURITY.md", "AGENTS.md", "docs/roadmap.md"];
 
-/** Task guides named by the Documentation Drift Review policy. */
+/** Task guides and maintained eval docs named by the Documentation Drift Review policy. */
 const AUTHORING_GUIDE_DOCS = [
   "docs/README.md",
   "docs/tutorial-first-validation.md",
   "docs/how-to-update-runtime-reference.md",
+  "docs/evals/shared-inspect-first-routing.md",
 ];
 
 /** Entry points and task guides whose relative links form the authoring map. */

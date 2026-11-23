@@ -207,7 +207,8 @@ adapted to TinaCMS. This is a structural guard only, not behavioral proof.
   (`#shared-inspect-first-method`). It defines the inspect-before-advising
   sequence and the stable boundary invariants.
 - Routed domain references carry exactly one routed delta link near the top:
-  `[shared inspect-first method](skills/tina-cms/SKILL.md#shared-inspect-first-method)`,
+  `../SKILL.md#shared-inspect-first-method` (relative
+  from `skills/tina-cms/references/*.md` to `skills/tina-cms/SKILL.md`),
   plus an explicit `topic-specific delta` marker. They must not redefine the
   canonical `## Shared inspect-first method` heading.
 - Routed domain references: `project-inspection.md`, `conventions.md`,
@@ -223,10 +224,27 @@ adapted to TinaCMS. This is a structural guard only, not behavioral proof.
   never `@latest` as a repair default; host != backend; TinaDocs only when
   present; never hand-edit generated output; preserve lockfile/content/secrets;
   diagnostic vs change; diff/backup for mutating or generated actions.
+- Anchor stability is part of the contract: `#shared-inspect-first-method` and
+  the canonical heading are stable contract surfaces. Renaming either requires
+  updating the guard, routed refs, manual evals, and authoring links in the
+  same change.
 - `skills/tina-cms/scripts/check_runtime_contract.py --self-test` and
   `python3 skills/tina-cms/scripts/check_runtime_contract.py` are required
   deterministic checks and run in CI. Manual behavioral coverage lives in
   `docs/evals/shared-inspect-first-routing.md`.
+
+### Canonical Link Shapes
+
+Use link shapes that match the boundary being crossed. Do not invent new shapes
+without updating the checks that enforce them.
+
+| Context | Canonical shape | Notes |
+| :--- | :--- | :--- |
+| Routed runtime ref -> canonical SKILL method | `../SKILL.md#shared-inspect-first-method` | Relative inside `skills/tina-cms/`; required by contract guard. Write as a Markdown link only inside runtime refs. |
+| Runtime ref -> another runtime ref | Relative path within `skills/tina-cms/` | No `docs/research/`, no repo-external absolute paths, no climbs outside skill root. |
+| Runtime ref -> external docs | URL only in `references/source-registry.md`; other runtime refs cite registry | Missing registry link => unverified/omit. |
+| Authoring doc -> runtime/authoring file | Repo-relative path that resolves from the linking file | Validated for maintained navigation docs by `tests/check-skill.mjs`. |
+| AGENTS/README/doc cross-reference | Repo-relative from the current file; prefer stable anchors only for owned headings | Fragment links are allowed when the target heading is stable and checked. |
 
 The behavioral scenario suite (`node tests/run-scenarios.mjs`) is LLM-judged and
 degrades to exit 2 when no model provider is configured; exit 2 means
@@ -258,6 +276,7 @@ The authoring documents in scope are:
 | `docs/README.md` | authoring-documentation navigation or classification changes | Links remain valid and each document has one clear role |
 | `docs/tutorial-first-validation.md` | first-pass validation commands or expected outcomes change | The learning sequence and its expected exits remain accurate |
 | `docs/how-to-update-runtime-reference.md` | reference-authoring procedure or policy changes | The task steps defer policy and gates to this file rather than duplicating them |
+| `docs/evals/shared-inspect-first-routing.md` | shared inspect-first contract, routed refs, or manual eval coverage changes | Eval scope, setup, pass/fail criteria, and linked contract surfaces remain accurate |
 
 `tests/check-skill.mjs` verifies these documents exist, that `SECURITY.md`
 carries a `Last reviewed` date, that this section names the required set, and
