@@ -63,6 +63,10 @@ jobs:
           node-version: "20"
       - name: Structural check (payload, registries, provenance, finding IDs)
         run: node tests/check-skill.mjs
+      - name: Runtime contract guard self-test
+        run: python3 skills/tina-cms/scripts/check_runtime_contract.py --self-test
+      - name: Runtime contract guard
+        run: python3 skills/tina-cms/scripts/check_runtime_contract.py
       - name: Version checker - current fixture must be clean
         run: node scripts/check-versions.mjs tests/fixtures/versions/current.json
       - name: Version checker - below-floor fixture must report a finding

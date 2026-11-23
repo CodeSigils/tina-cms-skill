@@ -434,8 +434,21 @@ function checkPortableCopy(findings, root) {
     for (const file of listFiles(dest)) {
       const rel = relative(dest, file);
       const text = readText(file);
-      if (PARENT_ESCAPE_RE.test(text) || ABS_PATH_RE.test(text) || RESEARCH_PATH_RE.test(text))
+      if (ABS_PATH_RE.test(text) || RESEARCH_PATH_RE.test(text)) {
         findings.push({ code: "h.escape", message: `copied skills/tina-cms/${rel} contains a path escaping the skill dir` });
+        continue;
+      }
+      // Allow in-skill relative climbs (e.g. references -> ../SKILL.md); flag climbs resolving outside the skill root.
+      for (const m of text.matchAll(/(?:^|[\s("'`])(\.\.(?:\/[^\s)"'`]*)+)/g)) {
+        const relPath = m[1];
+        if (!relPath || !relPath.startsWith("..")) continue;
+        const resolved = resolve(dirname(file), relPath);
+        const destPrefix = dest.endsWith("/") ? dest : dest + "/";
+        if (resolved !== dest && !resolved.startsWith(destPrefix)) {
+          findings.push({ code: "h.escape", message: `copied skills/tina-cms/${rel} contains a path escaping the skill dir` });
+          break;
+        }
+      }
     }
   } finally {
     rmSync(dest, { recursive: true, force: true });

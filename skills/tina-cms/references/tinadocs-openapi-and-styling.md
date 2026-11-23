@@ -1,5 +1,7 @@
 # TinaDocs OpenAPI And Styling
 
+Apply the [shared inspect-first method](../SKILL.md#shared-inspect-first-method) before using this file; this file is the topic-specific delta.
+
 Read this file only when the target actually carries a TinaDocs surface: a
 TinaDocs documentation site, or an API-schema (OpenAPI spec) collection. TinaDocs
 is a separate documentation-site workflow with its own mutation boundary, not the

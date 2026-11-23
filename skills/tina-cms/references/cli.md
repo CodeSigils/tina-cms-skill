@@ -1,5 +1,7 @@
 # Tina CLI And Package Pinning
 
+Apply the [shared inspect-first method](../SKILL.md#shared-inspect-first-method) before using this file; this file is the topic-specific delta.
+
 Read this file when a task touches the `tinacms` / `@tinacms/cli` commands, the
 dev or build workflow, CLI flags and ports, or the versions the project pins.
 It is the runtime counterpart to the inspection in `project-inspection.md`: once

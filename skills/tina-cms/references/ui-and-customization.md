@@ -1,5 +1,7 @@
 # UI And Customization
 
+Apply the [shared inspect-first method](../SKILL.md#shared-inspect-first-method) before using this file; this file is the topic-specific delta.
+
 Read this file when a task touches how a Tina surface is rendered or styled:
 the public site, the Tina admin, contextual (visual) editing, or a custom admin
 field UI. The first job is to name the surface, because these do not share one

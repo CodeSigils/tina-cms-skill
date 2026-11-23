@@ -1,5 +1,7 @@
 # Content API And Deployment
 
+Apply the [shared inspect-first method](../SKILL.md#shared-inspect-first-method) before using this file; this file is the topic-specific delta.
+
 Read this file when a task touches the content backend (local files, TinaCloud,
 or self-hosted), the generated client and lock artifacts, the data layer or
 GraphQL reads, or a deployment target. It answers two independent questions that

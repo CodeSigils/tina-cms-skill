@@ -1,5 +1,7 @@
 # Project Conventions Checklist
 
+Apply the [shared inspect-first method](../SKILL.md#shared-inspect-first-method) before using this file; this file is the topic-specific delta.
+
 Run this checklist before advising on, or making, any change to a Tina project. It is a gate: if the project's own layout fails a line here, report the finding before proposing the change, rather than building on top of a broken convention.
 
 This reference is part of the runtime skill and has no path into `docs/research/`. External specifics are referenced by topic and pulled from `source-registry.md`; this file does not carry raw URLs.

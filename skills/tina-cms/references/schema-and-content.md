@@ -1,5 +1,7 @@
 # Schema And Content
 
+Apply the [shared inspect-first method](../SKILL.md#shared-inspect-first-method) before using this file; this file is the topic-specific delta.
+
 Read this file when a task authors or changes a collection, a field, a template,
 or frontmatter content, or when it validates that the config and the content
 directory still agree. Schema work is coordinated work: a field change touches

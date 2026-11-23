@@ -1,5 +1,7 @@
 # Project Inspection
 
+Apply the [shared inspect-first method](../SKILL.md#shared-inspect-first-method) before using this file; this file is the topic-specific delta.
+
 Read this file when you need the full routing procedure: which Tina surface a task touches, which content backend the project runs, whether TinaDocs is present, and which host it deploys to. Run it before advising, and before loading `conventions.md` for a change.
 
 This reference is part of the runtime skill. It has no path into `docs/research/`; authoring notes stay outside the loaded skill. Every external link named below is referenced by topic and pulled from `source-registry.md`; this file does not carry raw URLs.

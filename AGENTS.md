@@ -193,8 +193,40 @@ Run the deterministic checks before claiming completion:
 ```bash
 node tests/check-skill.mjs
 node scripts/check-versions.mjs tests/fixtures/versions/current.json
+python3 skills/tina-cms/scripts/check_runtime_contract.py --self-test
+python3 skills/tina-cms/scripts/check_runtime_contract.py
 python3 scripts/check_commit_messages.py HEAD
 ```
+
+## Runtime Shared Inspect-First Contract
+
+The runtime payload uses a C-036-style shared inspect-first routing contract,
+adapted to TinaCMS. This is a structural guard only, not behavioral proof.
+
+- Canonical owner: `skills/tina-cms/SKILL.md## Shared inspect-first method`
+  (`#shared-inspect-first-method`). It defines the inspect-before-advising
+  sequence and the stable boundary invariants.
+- Routed domain references carry exactly one routed delta link near the top:
+  `[shared inspect-first method](skills/tina-cms/SKILL.md#shared-inspect-first-method)`,
+  plus an explicit `topic-specific delta` marker. They must not redefine the
+  canonical `## Shared inspect-first method` heading.
+- Routed domain references: `project-inspection.md`, `conventions.md`,
+  `cli.md`, `schema-and-content.md`, `content-api-and-deployment.md`,
+  `ui-and-customization.md`, `tinadocs-openapi-and-styling.md`.
+- Excluded point-of-use registries: `source-registry.md` and
+  `version-registry.md` remain registries and must not carry the routed delta
+  link.
+- Boundary invariants encoded by the guard include: inspect before advising;
+  no `docs/research/` in runtime; external links only from
+  `references/source-registry.md` (missing link => unverified/omit);
+  version-sensitive advice checked against `references/version-registry.md`,
+  never `@latest` as a repair default; host != backend; TinaDocs only when
+  present; never hand-edit generated output; preserve lockfile/content/secrets;
+  diagnostic vs change; diff/backup for mutating or generated actions.
+- `skills/tina-cms/scripts/check_runtime_contract.py --self-test` and
+  `python3 skills/tina-cms/scripts/check_runtime_contract.py` are required
+  deterministic checks and run in CI. Manual behavioral coverage lives in
+  `docs/evals/shared-inspect-first-routing.md`.
 
 The behavioral scenario suite (`node tests/run-scenarios.mjs`) is LLM-judged and
 degrades to exit 2 when no model provider is configured; exit 2 means
