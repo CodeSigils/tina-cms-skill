@@ -52,6 +52,7 @@ milestone level — per-change detail lives in the commit bodies and
 | ---------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
 | 2026-10-14 | Initial implementation | Portable payload, nine references, source and version registries, research baseline, deterministic test suite, version checker, and packaging/CI layer.                            | `4413a1d`..`94ff3df` |
 | 2026-10-14 | Post-review fix wave   | Corrected the `@tinacms/cli` current-stable line to the npm-verified 4.0.2, added reference provenance headers, tightened the `tinacms` floor to 3.3.1, and cleared review minors. | `b973d57`            |
+| 2026-11-23 | Shared inspect-first routing contract | Added a C-036-style shared inspect-first routing contract adapted to Tina: canonical SKILL method, routed domain deltas, registry exclusions, deterministic structural guard, CI wiring, and manual behavioral evals. | working tree |
 
 ## Maintenance Triggers
 

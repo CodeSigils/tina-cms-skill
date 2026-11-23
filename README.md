@@ -185,6 +185,10 @@ by [`AGENTS.md`'s Verification section](AGENTS.md#verification).
   runtime-path boundary, registry shapes, research provenance and finding-ID
   registration, and the copied payload). Exit `0` clean, `1` findings,
   `2` could-not-run.
+- `skills/tina-cms/scripts/check_runtime_contract.py` enforces the shared
+  inspect-first routing contract structurally (canonical owner, routed deltas,
+  registry exclusions, boundary markers). Manual behavioral coverage lives in
+  [`docs/evals/shared-inspect-first-routing.md`](docs/evals/shared-inspect-first-routing.md).
 - `scripts/check-versions.mjs` compares a target's installed Tina/Next/React/Node
   versions against [`references/version-registry.md`](skills/tina-cms/references/version-registry.md) and reports below-floor,
   known-bad-window, and blocked-version findings (tri-state exit codes).

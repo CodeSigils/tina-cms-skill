@@ -35,6 +35,8 @@ and [repository operations](../AGENTS.md#repository-shape-and-operations).
   ownership.
 - [Official links](official-links.md) — human-facing export of the dated Tina
   documentation link bank.
+- [Shared inspect-first routing evals](evals/shared-inspect-first-routing.md) —
+  manual behavioral checks for the runtime inspect-first routing contract.
 - [Source registry](../skills/tina-cms/references/source-registry.md) — runtime
   source of truth for external links.
 - [Version registry](../skills/tina-cms/references/version-registry.md) —
